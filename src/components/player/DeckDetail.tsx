@@ -1,24 +1,23 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Deck } from '@/types';
-import { MODE_LABELS } from '@/types';
 import { TopBar } from '@/components/TopBar';
 import { IconBack, IconPlay, IconWarn } from '@/components/icons';
+import { ModeIcon } from '@/components/ModeIcon';
+import { LogoMark } from '@/components/LogoMark';
 
 interface Props {
   deck: Deck;
   onBack: () => void;
-  onStart: (drinking: boolean) => void;
+  onStart: () => void;
 }
 
 export function DeckDetail({ deck, onBack, onStart }: Props) {
-  const [drinking, setDrinking] = useState(true);
-
   return (
     <div className="min-h-full pb-32">
       <TopBar
         left={<button className="icon-btn" onClick={onBack} aria-label="Quay lại"><IconBack /></button>}
-        sub={MODE_LABELS[deck.mode]}
+        sub="Drinking Game"
+        right={<LogoMark size={28} />}
       />
 
       <motion.div
@@ -28,18 +27,9 @@ export function DeckDetail({ deck, onBack, onStart }: Props) {
         className="px-5 pt-6"
       >
         <div className="text-center mb-6">
-          <div
-            className="font-display text-7xl tracking-wider mb-3"
-            style={{ color: deck.color, textShadow: `0 0 60px ${deck.color}80` }}
-          >
-            {deck.glyph || deck.name[0]}
+          <div className="flex justify-center mb-3">
+            <ModeIcon mode={deck.mode} color={deck.color} size={72} />
           </div>
-          <span
-            className="inline-block text-[10px] uppercase tracking-[.2em] px-3 py-1 rounded-full font-bold"
-            style={{ color: deck.color, background: deck.color + '15', border: `1px solid ${deck.color}55` }}
-          >
-            {MODE_LABELS[deck.mode]}
-          </span>
           <h1 className="text-3xl font-extrabold tracking-tight mt-3">{deck.name}</h1>
           <p className="text-white/60 mt-2 max-w-md mx-auto">{deck.description}</p>
         </div>
@@ -59,28 +49,11 @@ export function DeckDetail({ deck, onBack, onStart }: Props) {
           </Section>
         )}
 
-        <Section title="Chế độ">
-          <div className="grid grid-cols-2 gap-2">
-            <ModeCard
-              active={drinking}
-              onClick={() => setDrinking(true)}
-              title="🍸 Có uống"
-              sub={deck.punishmentStyle || 'Uống theo hình phạt'}
-            />
-            <ModeCard
-              active={!drinking}
-              onClick={() => setDrinking(false)}
-              title="💧 Không uống"
-              sub={deck.altPunishmentStyle || 'Thử thách/phạt không cồn'}
-            />
-          </div>
-        </Section>
-
         <div className="mt-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 flex items-start gap-3 text-amber-200/90">
           <IconWarn width={16} height={16} className="mt-0.5 shrink-0" />
           <div className="text-xs leading-relaxed">
             <strong className="font-bold">Khuyến nghị từ {deck.minAge}+ tuổi.</strong>{' '}
-            Hãy đảm bảo mọi người đều thoải mái với câu hỏi và {drinking ? 'uống có trách nhiệm' : 'các hình phạt thay thế'}.
+            Hãy đảm bảo mọi người đều thoải mái với câu hỏi, có thể từ chối, và tôn trọng lựa chọn uống hoặc không uống của từng người.
           </div>
         </div>
       </motion.div>
@@ -89,7 +62,7 @@ export function DeckDetail({ deck, onBack, onStart }: Props) {
         className="fixed bottom-0 inset-x-0 px-5 pt-4 pb-6 bg-gradient-to-t from-ink-900 via-ink-900/95 to-transparent"
         style={{ paddingBottom: 'calc(var(--safe-bottom, 0px) + 20px)' }}
       >
-        <button className="cta" onClick={() => onStart(drinking)}>
+        <button className="cta" onClick={onStart}>
           <IconPlay width={16} height={16} /> Bắt đầu chơi
         </button>
       </div>
@@ -115,18 +88,3 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function ModeCard({ active, onClick, title, sub }: { active: boolean; onClick: () => void; title: string; sub: string }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`text-left rounded-2xl border p-4 transition ${
-        active
-          ? 'bg-white text-ink-900 border-white shadow-glow'
-          : 'bg-ink-700/60 border-ink-500/40 text-white active:scale-[.98]'
-      }`}
-    >
-      <div className="font-bold text-base">{title}</div>
-      <div className={`text-xs mt-1 ${active ? 'text-ink-700' : 'text-white/55'}`}>{sub}</div>
-    </button>
-  );
-}

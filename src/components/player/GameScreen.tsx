@@ -6,11 +6,11 @@ import { IconClose, IconUndo, IconNext } from '@/components/icons';
 
 interface Props {
   deck: Deck;
-  drinking: boolean;
   onExit: () => void;
+  onChangeMode: () => void;
 }
 
-export function GameScreen({ deck, drinking, onExit }: Props) {
+export function GameScreen({ deck, onExit, onChangeMode }: Props) {
   const [order, setOrder] = useState(() => shuffle(deck.cards));
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -130,7 +130,7 @@ export function GameScreen({ deck, drinking, onExit }: Props) {
               className="relative w-full max-w-sm aspect-[3/4.4]"
               style={{ transformStyle: 'preserve-3d', perspective: 1200 }}
             >
-              <FlipCard deck={deck} flipped={flipped} card={card} drinking={drinking} />
+              <FlipCard deck={deck} flipped={flipped} card={card} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -157,7 +157,7 @@ export function GameScreen({ deck, drinking, onExit }: Props) {
       </div>
 
       <AnimatePresence>
-        {done && <DoneModal total={total} onReshuffle={reshuffle} onChange={onExit} />}
+        {done && <DoneModal total={total} onReshuffle={reshuffle} onChangeDeck={onExit} onChangeMode={onChangeMode} />}
       </AnimatePresence>
     </div>
   );
@@ -167,14 +167,12 @@ function FlipCard({
   deck,
   card,
   flipped,
-  drinking,
 }: {
   deck: Deck;
   card: Deck['cards'][number];
   flipped: boolean;
-  drinking: boolean;
 }) {
-  const punishment = drinking ? card.punishment : (card.altPunishment || deck.altPunishmentStyle || '');
+  const punishment = getRandomPunishment(card, deck);
   const contentLen = card.content.length;
   const fontSize = contentLen > 180 ? 'text-base' : contentLen > 110 ? 'text-lg' : 'text-2xl';
 
@@ -224,7 +222,7 @@ function FlipCard({
         {punishment && (
           <div className="mt-4 rounded-xl bg-ink-900/5 border border-ink-900/10 px-3 py-2.5">
             <div className="text-[9px] uppercase tracking-[.25em] text-ink-900/50 font-bold">
-              {drinking ? 'Hình phạt' : 'Phạt thay thế'}
+              Hình phạt
             </div>
             <div className="text-sm font-semibold mt-0.5">{punishment}</div>
           </div>
@@ -240,14 +238,25 @@ function FlipCard({
   );
 }
 
+function getRandomPunishment(card: Deck['cards'][number], deck: Deck): string {
+  const options = [card.punishment, card.altPunishment, deck.punishmentStyle, deck.altPunishmentStyle]
+    .filter((v): v is string => Boolean(v && v.trim()));
+  if (options.length === 0) return '';
+  // Stable pseudo-random by card id so each card has varied but consistent punishment.
+  const hash = card.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  return options[hash % options.length];
+}
+
 function DoneModal({
   total,
   onReshuffle,
-  onChange,
+  onChangeDeck,
+  onChangeMode,
 }: {
   total: number;
   onReshuffle: () => void;
-  onChange: () => void;
+  onChangeDeck: () => void;
+  onChangeMode: () => void;
 }) {
   return (
     <motion.div
@@ -270,7 +279,8 @@ function DoneModal({
         </p>
         <div className="mt-5 flex flex-col gap-2">
           <button className="cta" onClick={onReshuffle}>Xáo lại bộ này</button>
-          <button className="cta secondary" onClick={onChange}>Đổi bộ khác</button>
+          <button className="cta secondary" onClick={onChangeDeck}>Đổi bộ khác</button>
+          <button className="btn" onClick={onChangeMode}>Đổi mode khác</button>
         </div>
       </motion.div>
     </motion.div>

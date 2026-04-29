@@ -1,0 +1,25 @@
+{
+  "suite": "player-navigation",
+  "cases": [
+    {
+      "id": "detail-back-to-mode-decks",
+      "description": "Back from deck detail returns to current mode deck list when mode has multiple decks",
+      "expected": "home(mode=selectedMode)"
+    },
+    {
+      "id": "single-deck-mode-back",
+      "description": "Back from detail entered via single-deck mode keeps mode context",
+      "expected": "home(mode=selectedMode)"
+    },
+    {
+      "id": "done-modal-change-mode",
+      "description": "Done modal change mode sends player to mode list",
+      "expected": "home(mode=undefined)"
+    },
+    {
+      "id": "done-modal-change-deck-then-back",
+      "description": "Change deck from done modal then back returns to deck list in same mode",
+      "expected": "home(mode=fromMode)"
+    }
+  ]
+}

@@ -29,10 +29,9 @@ export async function ensureSeeded(): Promise<void> {
 
   // Keep bundled seed decks synchronized with latest localized content.
   const seedVersion = await db.meta.get('seed_version');
-  if (seedVersion?.value !== 2) {
+  if (seedVersion?.value !== 9) {
     await db.decks.bulkPut(SEED_DECKS);
-    await db.decks.delete('paranoia');
-    await db.meta.put({ key: 'seed_version', value: 2 });
+    await db.meta.put({ key: 'seed_version', value: 9 });
   }
 }
 

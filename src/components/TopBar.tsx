@@ -16,7 +16,7 @@ export function TopBar({ left, right, title, sub }: Props) {
       <div className="w-10">{left}</div>
       <div className="flex-1 min-w-0 text-center">
         {sub && <div className="text-[10px] uppercase tracking-[.18em] text-white/50 font-semibold">{sub}</div>}
-        {title && <div className="text-base font-bold truncate">{title}</div>}
+        {title && <div className="text-base font-bold leading-tight whitespace-normal break-words">{title}</div>}
       </div>
       <div className="w-10 flex justify-end">{right}</div>
     </div>

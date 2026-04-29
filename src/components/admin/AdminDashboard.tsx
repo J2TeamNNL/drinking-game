@@ -67,7 +67,7 @@ export function AdminDashboard({ onPickDeck, onNewDeck, onPlayer }: Props) {
     <div className="min-h-full pb-32">
       <TopBar
         left={<button className="icon-btn" onClick={onPlayer} aria-label="Người chơi"><IconBack /></button>}
-        sub="Trò Chơi Nhậu"
+        sub="Drinking Game"
         title="Quản trị"
         right={
           <button
@@ -82,7 +82,7 @@ export function AdminDashboard({ onPickDeck, onNewDeck, onPlayer }: Props) {
       <div className="px-4 pt-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
           <Stat label="Bộ đang dùng" value={live.length} accent />
-          <Stat label="Tổng thẻ" value={totalCards} />
+          <Stat label="Tổng số thẻ" value={totalCards} />
           <Stat label="Lưu trữ" value={archived.length} />
           <Stat label="Chế độ" value={new Set(decks.map((d) => d.mode)).size} />
         </div>

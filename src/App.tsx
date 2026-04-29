@@ -7,13 +7,14 @@ import { AdminDashboard } from './components/admin/AdminDashboard';
 import { DeckEditor } from './components/admin/DeckEditor';
 import { CardList } from './components/admin/CardList';
 import { Toast } from './components/Toast';
+import type { DeckMode } from './types';
 
 type Mode = 'player' | 'admin';
 
 type Route =
-  | { name: 'home' }
-  | { name: 'detail'; deckId: string }
-  | { name: 'game'; deckId: string; drinking: boolean }
+  | { name: 'home'; mode?: DeckMode }
+  | { name: 'detail'; deckId: string; fromMode?: DeckMode }
+  | { name: 'game'; deckId: string; fromMode?: DeckMode }
   | { name: 'admin' }
   | { name: 'newDeck' }
   | { name: 'editDeck'; deckId: string }
@@ -26,6 +27,19 @@ export default function App() {
 
   const [mode, setMode] = useState<Mode>('player');
   const [route, setRoute] = useState<Route>({ name: 'home' });
+
+  function backFromDetail(fromMode?: DeckMode) {
+    if (!fromMode) {
+      setRoute({ name: 'home' });
+      return;
+    }
+    const modeDeckCount = decks.filter((d) => !d.archived && d.mode === fromMode).length;
+    if (modeDeckCount > 1) {
+      setRoute({ name: 'home', mode: fromMode });
+    } else {
+      setRoute({ name: 'home' });
+    }
+  }
 
   useEffect(() => {
     load();
@@ -50,8 +64,8 @@ export default function App() {
       <>
         <GameScreen
           deck={deck}
-          drinking={route.drinking}
-          onExit={() => setRoute({ name: 'detail', deckId: deck.id })}
+          onExit={() => setRoute({ name: 'detail', deckId: deck.id, fromMode: route.fromMode })}
+          onChangeMode={() => setRoute({ name: 'home' })}
         />
         <Toast />
       </>
@@ -69,8 +83,8 @@ export default function App() {
         <>
           <DeckDetail
             deck={deck}
-            onBack={() => setRoute({ name: 'home' })}
-            onStart={(drinking) => setRoute({ name: 'game', deckId: deck.id, drinking })}
+            onBack={() => backFromDetail(route.fromMode)}
+            onStart={() => setRoute({ name: 'game', deckId: deck.id, fromMode: route.fromMode })}
           />
           <Toast />
         </>
@@ -80,7 +94,8 @@ export default function App() {
       <>
         <PlayerHome
           decks={decks}
-          onOpen={(id) => setRoute({ name: 'detail', deckId: id })}
+          initialMode={route.name === 'home' ? (route.mode ?? null) : null}
+          onOpen={(id, fromMode) => setRoute({ name: 'detail', deckId: id, fromMode })}
           onAdmin={() => { setMode('admin'); setRoute({ name: 'admin' }); }}
         />
         <Toast />

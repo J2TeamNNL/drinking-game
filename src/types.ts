@@ -45,7 +45,7 @@ export const MODE_LABELS: Record<DeckMode, string> = {
   'never-have-i-ever': 'Tôi Chưa Bao Giờ',
   'most-likely-to': 'Ai Khả Năng Cao Nhất',
   couples: 'Cặp Đôi',
-  icebreaker: 'Khởi Động',
+  icebreaker: 'Team Building',
   paranoia: 'Hoang Mang',
   custom: 'Tùy Chỉnh',
 };
