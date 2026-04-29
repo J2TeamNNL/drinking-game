@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+  }
+
+  html, body, #root {
+    height: 100%;
+    background: #0a0a0c;
+  }
+
+  body {
+    @apply font-sans text-white antialiased;
+    background:
+      radial-gradient(1200px 600px at 0% 0%, rgba(255,46,99,.10), transparent 60%),
+      radial-gradient(1000px 600px at 100% 100%, rgba(108,92,231,.08), transparent 60%),
+      #0a0a0c;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    @apply select-none;
+  }
+
+  input, select, textarea {
+    @apply bg-ink-700 border border-ink-500 rounded-xl px-3 py-3 text-white outline-none transition focus:border-accent;
+    width: 100%;
+  }
+
+  textarea { min-height: 80px; resize: vertical; }
+}
+
+@layer components {
+  .chip {
+    @apply inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-wider px-2 py-1 rounded-full bg-ink-600/70 border border-ink-500/60 text-white/80;
+  }
+
+  .pill {
+    @apply text-xs font-semibold px-3 py-2 rounded-full bg-ink-700 border border-ink-500/70 text-white/70 transition;
+  }
+  .pill.active {
+    @apply bg-white text-ink-900 border-white;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-ink-700 border border-ink-500/70 text-white text-sm font-semibold transition active:scale-[.98];
+  }
+  .btn.primary {
+    @apply bg-white text-ink-900 border-white;
+  }
+  .btn.danger {
+    @apply bg-red-500/15 border-red-500/40 text-red-300;
+  }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink-700/80 border border-ink-500/60 text-white/80 transition active:scale-95;
+  }
+
+  .cta {
+    @apply inline-flex items-center justify-center gap-2 w-full h-14 rounded-2xl bg-accent text-white font-bold text-base shadow-glow active:scale-[.98] transition;
+  }
+  .cta.secondary {
+    @apply bg-ink-700 border border-ink-500 shadow-none text-white;
+  }
+
+  .field label {
+    @apply block text-[11px] uppercase tracking-widest text-white/50 mb-2 font-semibold;
+  }
+
+  .tag {
+    @apply inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-ink-600 text-white/70;
+  }
+  .tag.accent { @apply bg-accent/15 text-accent; }
+  .tag.warn   { @apply bg-amber-500/15 text-amber-300; }
+}
+
+/* hide scrollbar on filter rows */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
